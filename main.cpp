@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstddef>
 #include "top-it-vector.hpp"
 
 bool testEmptyVector(){
@@ -6,11 +7,11 @@ bool testEmptyVector(){
 }
 
 int main(){
-    using test_t =  std::pair< const char*, bool(*)() > \
+    using test_t =  std::pair< const char*, bool(*)() >;
     test_t tests[] = {
         {"Empty Vector", testEmptyVector}
-    }
-    const size_t count = size_of(tests) / sizeof(test_t);
+    };
+    const size_t count = sizeof(tests) / sizeof(test_t);
     std::cout << std::boolalpha;
     for (size_t i = 0; i < count; i++){
         std::cout << tests[i].first << ": " << tests[i].second() << "\n" ; 
