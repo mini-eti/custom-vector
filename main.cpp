@@ -1,9 +1,18 @@
 #include <iostream>
-struct Vector {
-    T* data;
-    size_t size, capacity
+#include "top-it-vector.hpp"
+
+bool testEmptyVector(){
+    return false;
 }
 
 int main(){
-
+    using test_t =  std::pair< const char*, bool(*)() > \
+    test_t tests[] = {
+        {"Empty Vector", testEmptyVector}
+    }
+    const size_t count = size_of(tests) / sizeof(test_t);
+    std::cout << std::boolalpha;
+    for (size_t i = 0; i < count; i++){
+        std::cout << tests[i].first << ": " << tests[i].second() << "\n" ; 
+    }
 }
